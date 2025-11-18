@@ -1,0 +1,467 @@
+/* ==== RESET ==== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ==== BODY ==== */
+body {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 30px;
+  transition: background 0.4s ease;
+}
+
+/* ==== CONTAINER ==== */
+.container {
+  width: 100%;
+  max-width: 900px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 25px 30px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  animation: fadeIn 0.6s ease;
+  position: relative;
+}
+
+/* ==== HEADING ==== */
+h2 {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 25px;
+  color: #fff;
+  letter-spacing: 1.5px;
+  margin-top: 20px;
+}
+
+/* ==== INPUT SECTION ==== */
+.note-input {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.note-input input,
+.note-input textarea,
+.note-input select {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+  transition: 0.3s ease;
+}
+
+.note-input input:focus,
+.note-input textarea:focus,
+.note-input select:focus {
+  box-shadow: 0 0 8px #ffdf6c;
+  transform: scale(1.02);
+}
+
+.note-input textarea {
+  resize: none;
+  height: 100px;
+
+  --scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;
+}
+.note-input textarea::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
+}
+
+.note-input button {
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  color: #333;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: transform 0.2s ease, box-shadow 0.3s;
+}
+
+.note-input button:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* ==== NOTE CONTENT PREVIEW ==== */
+.note-content-text {
+  max-height: 60px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: webkit-box;
+  --webkit-line-clamp: 3; /* show 3 lines */
+  -webkit-box-orient: vertical;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.note-content-text.expanded {
+  max-height: none;
+  white-space: normal;
+}
+
+/* ==== SEARCH ==== */
+.search-box {
+  margin: 25px 0;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+  transition: 0.3s;
+}
+
+.search-box input:focus {
+  box-shadow: 0 0 8px #89f7fe;
+  transform: scale(1.01);
+}
+
+/* ==== NOTES GRID ==== */
+.notes-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+  margin-top: 15px;
+}
+
+/* ==== NOTE CARD ==== */
+.note-card {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 16px;
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s;
+  overflow: hidden;
+}
+
+.note-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.note-card h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.note-card p {
+  font-size: 14px;
+  margin-bottom: 12px;
+  color: #f4f4f4;
+  line-height: 1.4;
+}
+
+/* ==== NOTE MODAL ==== */
+.note-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.note-modal-content {
+  background: #1e1e2f;
+  color: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  animation: fadeIn 0.3s ease;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  /* Hide scrollbar for all browsers */
+  --scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+}
+.note-modal-content::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
+}
+
+.note-modal-content h2 {
+  margin-bottom: 12px;
+}
+
+.note-modal-content button {
+  margin-top: 15px;
+  background: crimson;
+  color: #111;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.note-modal-content button:hover {
+  background: darkred;
+}
+
+/* ==== CATEGORY BADGE ==== */
+.category-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.category-work {
+  background: #42a5f5;
+  color: #111;
+}
+.category-personal {
+  background: #ff6b81;
+  color: #111;
+}
+.category-study {
+  background: #51d88a;
+  color: #111;
+}
+.category-general {
+  background: #ffd166;
+  color: #111;
+}
+
+/* ==== SMALL DATE ==== */
+.note-card small {
+  display: block;
+  font-size: 12px;
+  color: #eee;
+  margin-top: 6px;
+  font-style: italic;
+}
+
+/* ==== ACTION BUTTONS ==== */
+.note-card .actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.note-card .small-btn,
+.note-card .delete-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 6px;
+  font-size: 13px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+/* Generic button */
+.note-card .small-btn {
+  background: #facc15; /* bright yellow */
+  color: #222;
+}
+.note-card .small-btn:hover {
+  background: #eab308; /* darker yellow */
+  transform: scale(1.05);
+}
+
+/* Delete button */
+.note-card .delete-btn {
+  background: #dc2626; /* bright red */
+  color: #222;
+}
+.note-card .delete-btn:hover {
+  background: #b91c1c; /* darker red */
+  transform: scale(1.05);
+}
+
+/* ==== THEME TOGGLE BUTTON ==== */
+#themeToggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+#themeToggle:hover {
+  transform: scale(1.1) rotate(15deg);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+#themeToggle i {
+  font-size: 20px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* ==== DARK MODE ==== */
+body.dark {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #eaeaea;
+}
+
+body.dark .container {
+  background: rgba(0, 0, 0, 0.4);
+  color: #ddd;
+}
+
+body.dark input,
+body.dark textarea,
+body.dark select,
+body.dark .search-box input {
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+}
+
+body.dark .note-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+body.dark .note-card .small-btn {
+  background: #fbbf24; /* softer amber yellow for dark mode */
+  color: #111; /* almost black text for visibility */
+}
+body.dark .note-card .small-btn:hover {
+  background: #f59e0b; /* darker amber */
+  color: #000;
+  transform: scale(1.05);
+}
+
+body.dark .note-card .delete-btn {
+  background: #ef4444; /* softer red for dark mode */
+  color: #111;
+}
+body.dark .note-card .delete-btn:hover {
+  background: #f87171; /* lighter red */
+  color: #000;
+  transform: scale(1.05);
+}
+
+body.dark #themeToggle i {
+  color: #ffd369;
+  transform: rotate(-20deg);
+}
+
+body.light #themeToggle i {
+  color: #222;
+}
+
+/* ==== ANIMATIONS ==== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==== MEDIA QUERIES ==== */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+  h2 {
+    font-size: 26px;
+  }
+  .note-input input,
+  .note-input textarea,
+  .note-input select,
+  .search-box input {
+    font-size: 14px;
+    padding: 12px;
+  }
+  .notes-container {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 15px;
+  }
+  .container {
+    padding: 15px;
+    border-radius: 14px;
+  }
+  h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+  }
+  .note-input {
+    gap: 10px;
+  }
+  .note-input input,
+  .note-input textarea,
+  .note-input select,
+  .search-box input {
+    font-size: 13px;
+    padding: 10px;
+    border-radius: 8px;
+  }
+  .note-input button {
+    font-size: 14px;
+    padding: 10px;
+    border-radius: 8px;
+  }
+  .notes-container {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .note-card {
+    padding: 14px;
+  }
+  .note-card h3 {
+    font-size: 16px;
+  }
+  .note-card p {
+    font-size: 13px;
+  }
+}

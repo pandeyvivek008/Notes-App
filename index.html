@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Notes App</title>
+</head>
+<body>
+    <div class="container">
+         
+        <button id="themeToggle" title="Toggle theme">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <h2>Notes App</h2>
+
+        
+        <!--Input Section-->
+        <div class="note-input">
+            <input type="text" id="titleInput" placeholder="Note Title">
+            <textarea id="noteInput" placeholder="Write your note here..."></textarea>
+            <select id="categoryInput">
+                <option value="General">General</option>
+                <option value="Work">Work</option>
+                <option value="Personal">Personal</option>
+                <option value="Study">Study</option>
+            </select>
+            <button id="addNoteBtn">Add Note</button>
+        </div>
+
+        <!--Search Section-->
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search notes...">
+        </div>
+
+        <!--Notes Container-->
+        <div id="notesContainer" class="notes-container">
+            <!-- Notes will appear here -->
+        </div>
+
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
